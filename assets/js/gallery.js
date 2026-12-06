@@ -58,6 +58,7 @@ const deepBlueViewerHistory = (() => {
   const image = modal.querySelector('[data-viewer-image]');
   const title = modal.querySelector('[data-viewer-title]');
   const credit = modal.querySelector('[data-viewer-credit]');
+  const description = modal.querySelector('[data-viewer-description]');
   const previous = modal.querySelector('[data-viewer-prev]');
   const next = modal.querySelector('[data-viewer-next]');
   const openers = Array.from(document.querySelectorAll('[data-open-image]'));
@@ -71,6 +72,9 @@ const deepBlueViewerHistory = (() => {
     image.alt = item.dataset.title || 'Student artwork';
     title.textContent = item.dataset.title || '';
     credit.textContent = item.dataset.credit || '';
+    const descriptionText = item.dataset.description || '';
+    description.textContent = descriptionText;
+    description.hidden = !descriptionText;
     previous.hidden = next.hidden = group.length < 2;
   }
 
