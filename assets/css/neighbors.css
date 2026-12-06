@@ -77,9 +77,9 @@
 .db-neighbor-excerpt {
   margin: 0;
   color: #496963;
-  /* Roughly 2x larger on wide cards; proportionally smaller on phones
-     and narrower grids so the excerpt stays inside the square. */
-  font: normal clamp(20px, 6.2cqw, 42px)/1.26 'Instrument Serif', Georgia, serif;
+  /* About 2–2.5x larger on wide cards; scale with the square's content
+     width so up to nine excerpt lines still fit on smaller screens. */
+  font: normal clamp(20px, 8cqw, 46px)/1.26 'Instrument Serif', Georgia, serif;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 9;
