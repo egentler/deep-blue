@@ -75,22 +75,26 @@
     {% endif %}
   {% else %}
     {% comment %}
-      In Neighbors text/document cards, keep the preview above the title and
-      author, mirroring the reading order of art and audio captions.
+      Neighbors-only square editorial tile: preview on a colored square;
+      title, author and read link in a separate caption below, matching
+      the image/audio tile hierarchy without changing the Writing archives.
     {% endcomment %}
-    <div class="db-neighbor-preview">
+    <a class="db-neighbor-preview db-neighbor-editorial-stage" href="{{ neighbor.url | relative_url }}"
+       aria-label="{% if neighbor_is_document %}Read document{% else %}Read contribution{% endif %}: {{ neighbor.title | escape }}">
       {% if neighbor_is_document and neighbor_cover != '' %}
-        <a class="db-neighbor-document-mark" href="{{ neighbor.url | relative_url }}" aria-label="Read document {{ neighbor.title | escape }}">
+        <span class="db-neighbor-document-mark">
           <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
-        </a>
+        </span>
       {% endif %}
       {% assign neighbor_preview = neighbor.preview | default: '' %}
       {% if neighbor_preview != '' %}
-        <p class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</p>
+        <span class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</span>
       {% endif %}
+    </a>
+    <div class="db-neighbor-editorial-caption">
+      <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
+      <p class="db-neighbor-text-author">{{ neighbor.author | default: 'Community contributor' | escape }}</p>
+      <a class="db-neighbor-read" href="{{ neighbor.url | relative_url }}">{% if neighbor_is_document %}Read document{% else %}Read contribution{% endif %} <span aria-hidden="true">→</span></a>
     </div>
-    <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
-    <p class="db-neighbor-text-author">{{ neighbor.author | default: 'Community contributor' | escape }}</p>
-    <a class="db-neighbor-read" href="{{ neighbor.url | relative_url }}">{% if neighbor_is_document %}Read document{% else %}Read contribution{% endif %} <span aria-hidden="true">→</span></a>
   {% endif %}
 </article>
