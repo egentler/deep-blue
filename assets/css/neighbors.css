@@ -9,10 +9,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 18px 18px 23px;
-  background: #e7ede9;
 }
-.db-neighbor-card:nth-child(3n + 2) { background: #ece9e2; }
+/* Artwork and audio/video sit directly on the page, like other galleries. */
+.db-neighbor-card--visual { padding: 0; background: transparent; }
+/* Writing and document cards retain their reading background. */
+.db-neighbor-card--text { padding: clamp(22px, 2.4vw, 30px); background: #e7ede9; }
+.db-neighbor-card--text:nth-child(3n + 2) { background: #ece9e2; }
 .db-neighbor-kind {
   font: 700 10px/1.5 'DM Sans', Arial, sans-serif;
   text-transform: uppercase;
@@ -33,7 +35,6 @@
   color: #526f6b;
   font: 400 13px/1.6 'DM Sans', Arial, sans-serif;
 }
-.db-neighbor-card--text { padding: clamp(22px, 2.4vw, 30px); }
 .db-neighbor-text-title {
   color: #14323a;
   font: normal clamp(32px, 3.4vw, 48px)/1.04 'Instrument Serif', Georgia, serif;
@@ -111,7 +112,7 @@
 }
 @media (max-width: 640px) {
   .db-neighbors-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
-  .db-neighbor-card, .db-neighbor-card--text { padding: 21px; }
+  .db-neighbor-card--text { padding: 21px; }
   .db-neighbor-text-title { font-size: clamp(35px, 11vw, 49px); }
   .db-neighbor-card .gallery-caption strong { font-size: 30px; }
   .db-neighbor-excerpt { -webkit-line-clamp: 7; line-clamp: 7; }
