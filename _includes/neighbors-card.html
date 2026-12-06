@@ -36,12 +36,24 @@
       {% include gallery-tile.html post=neighbor group='neighbors' %}
     {% else %}
       {% comment %}
-        Multi-image Neighbors artwork opens the series viewer directly.
-        Single-image posts still open their content pages.
+        Both multi- and single-image Neighbors artwork open the same black
+        viewers used across the rest of Deep Blue, directly from the gallery.
+        A cropped cover is thumbnail-only when show_cover_in_series is false.
       {% endcomment %}
       {% assign neighbor_image_count = neighbor.series_images.size | default: 0 %}
       {% if neighbor.show_cover_in_series != false %}
         {% assign neighbor_image_count = neighbor_image_count | plus: 1 %}
+      {% endif %}
+      {% assign neighbor_full_image = neighbor.cover %}
+      {% assign neighbor_full_image_credit = neighbor.author | default: 'Community contributor' %}
+      {% if neighbor.show_cover_in_series == false and neighbor.series_images.size == 1 %}
+        {% assign neighbor_original = neighbor.series_images | first %}
+        {% if neighbor_original.image and neighbor_original.image != '' %}
+          {% assign neighbor_full_image = neighbor_original.image %}
+        {% endif %}
+        {% if neighbor_original.artist and neighbor_original.artist != '' %}
+          {% assign neighbor_full_image_credit = neighbor_original.artist %}
+        {% endif %}
       {% endif %}
       <figure class="gallery-tile{% if neighbor_image_count > 1 %} gallery-tile--series{% endif %}">
         {% if neighbor_image_count > 1 %}
@@ -55,9 +67,14 @@
             <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }} — series cover" loading="lazy"></span>
           </button>
         {% else %}
-          <a class="db-neighbor-art-link gallery-image-button" href="{{ neighbor.url | relative_url }}" aria-label="View {{ neighbor.title | escape }} and its description">
+          <button type="button" class="db-neighbor-art-link gallery-image-button" data-open-image data-group="neighbors-single"
+                  data-src="{{ neighbor_full_image | relative_url | escape }}"
+                  data-title="{{ neighbor.title | escape }}"
+                  data-credit="{{ neighbor_full_image_credit | escape }}"
+                  data-description="{{ neighbor.summary | default: '' | escape }}"
+                  aria-label="View full-size artwork: {{ neighbor.title | escape }}">
             <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }}" loading="lazy"></span>
-          </a>
+          </button>
         {% endif %}
         <figcaption class="gallery-caption">
           {% if neighbor_image_count > 1 %}
