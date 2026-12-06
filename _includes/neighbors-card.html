@@ -1,0 +1,58 @@
+{% comment %}
+  Shared Neighbors card for both the homepage and full archive.
+  This category deliberately mixes writing, PDF documents, art/series, audio,
+  and video. The existing gallery-tile include owns artwork/image-series
+  behavior and media links; text and PDF entries use readable editorial cards.
+{% endcomment %}
+{% assign neighbor = include.post %}
+{% assign neighbor_cover = neighbor.cover | default: '' | strip %}
+{% assign neighbor_pdf = neighbor.pdf_file | default: '' | strip %}
+{% assign neighbor_audio = neighbor.audio_file | default: '' | strip %}
+{% assign neighbor_audio_count = neighbor.audio_tracks.size | default: 0 %}
+{% assign neighbor_video = neighbor.video_file | default: '' | strip %}
+{% assign neighbor_video_url = neighbor.video_url | default: '' | strip %}
+{% assign neighbor_is_document = false %}
+{% if neighbor_pdf != '' %}{% assign neighbor_is_document = true %}{% endif %}
+{% assign neighbor_is_audio = false %}
+{% if neighbor_audio != '' or neighbor_audio_count > 0 %}{% assign neighbor_is_audio = true %}{% endif %}
+{% assign neighbor_is_video = false %}
+{% if neighbor_video != '' or neighbor_video_url != '' %}{% assign neighbor_is_video = true %}{% endif %}
+{% assign neighbor_has_gallery = false %}
+{% if neighbor_is_document == false %}
+  {% if neighbor_is_audio or neighbor_is_video or neighbor_cover != '' %}
+    {% assign neighbor_has_gallery = true %}
+  {% endif %}
+{% endif %}
+<article class="db-neighbor-card{% if neighbor_has_gallery %} db-neighbor-card--visual{% else %} db-neighbor-card--text{% endif %}">
+  <div class="db-neighbor-kind">
+    {% if neighbor_is_document %}Document
+    {% elsif neighbor_is_video %}Film &amp; performance
+    {% elsif neighbor_is_audio %}Music &amp; audio
+    {% elsif neighbor_cover != '' %}Visual art
+    {% else %}Writing{% endif %}
+  </div>
+  {% if neighbor_has_gallery %}
+    {% include gallery-tile.html post=neighbor group='neighbors' %}
+    {% assign neighbor_description = neighbor.summary | default: '' | strip %}
+    {% if neighbor_description != '' %}
+      <p class="db-neighbor-description">{{ neighbor.summary | strip_html | escape }}</p>
+    {% endif %}
+  {% else %}
+    {% if neighbor_is_document %}
+      <a class="db-neighbor-document-mark" href="{{ neighbor.url | relative_url }}" aria-label="Read document {{ neighbor.title | escape }}">
+        {% if neighbor_cover != '' %}
+          <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
+        {% else %}
+          <span class="db-neighbor-document-sheet" aria-hidden="true"><span>PDF</span><i></i><i></i><i></i></span>
+        {% endif %}
+      </a>
+    {% endif %}
+    <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
+    <p class="db-neighbor-text-author">{{ neighbor.author | default: 'Community contributor' | escape }}</p>
+    {% assign neighbor_preview = neighbor.preview | default: neighbor.summary | default: '' %}
+    {% if neighbor_preview != '' %}
+      <p class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</p>
+    {% endif %}
+    <a class="db-neighbor-read" href="{{ neighbor.url | relative_url }}">{% if neighbor_is_document %}Read document{% else %}Read contribution{% endif %} <span aria-hidden="true">→</span></a>
+  {% endif %}
+</article>

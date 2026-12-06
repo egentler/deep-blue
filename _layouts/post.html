@@ -121,7 +121,7 @@ body:has(.deepblue-comic-reader) > .footer { display: none; }
 {% assign db_post_has_audio = false %}
 {% if db_post_video_file != '' or db_post_video_url != '' %}{% assign db_post_has_video = true %}{% endif %}
 {% if db_post_audio_file != '' or db_post_audio_track_count > 0 %}{% assign db_post_has_audio = true %}{% endif %}
-{% if page.category == 'Writing' %}
+{% if page.category == 'Writing' or page.category == 'Neighbors' %}
 <style>
 /* Ordinary writing and poetry: single-spaced lines, one line between paragraphs.
    Apply only to Writing entries; series/comic readers use their own layout.
@@ -285,6 +285,10 @@ body:has(.deepblue-comic-reader) > .footer { display: none; }
     {{ content }}
   </div>
   {% endunless %}
+  {% if page.category == 'Neighbors' %}
+  <a class="article-back" href="{{ '/neighbors/' | relative_url }}">← Return to Neighbors</a>
+  {% else %}
   <a class="article-back" href="{{ '/' | relative_url }}#latest">← Return to the journal</a>
+  {% endif %}
 </article>
 {% endif %}

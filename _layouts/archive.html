@@ -2,6 +2,9 @@
 layout: default
 ---
 {% assign entries = site.posts | where: 'category', page.category_filter %}
+{% if page.category_filter == 'Neighbors' %}
+  {% assign entries = entries | where_exp: 'piece', 'piece.published != false' %}
+{% endif %}
 {% assign is_wavelengths_archive = false %}
 {% if page.category_filter == 'Wavelengths' %}
   {% assign is_wavelengths_archive = true %}
@@ -26,7 +29,17 @@ layout: default
   </div>
 
   {% if entries.size > 0 %}
-    {% if page.category_filter == 'Writing' %}
+    {% if page.category_filter == 'Neighbors' %}
+      {% comment %}
+        A mixed grid, not an all-image or all-text gallery: each card handles
+        visual art/series, PDF documents, prose, poetry, audio and video.
+      {% endcomment %}
+      <div class="db-neighbors-grid db-neighbors-grid--archive">
+        {% for post in entries %}
+          {% include neighbors-card.html post=post %}
+        {% endfor %}
+      </div>
+    {% elsif page.category_filter == 'Writing' %}
       {% comment %}
         Writing has its own 14-post rhythm (text remains comfortably readable):
         0-3: standard two-column; 4-6: one highlighted piece + two alongside;
