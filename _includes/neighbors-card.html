@@ -55,13 +55,9 @@
       </figure>
     {% endif %}
   {% else %}
-    {% if neighbor_is_document %}
+    {% if neighbor_is_document and neighbor_cover != '' %}
       <a class="db-neighbor-document-mark" href="{{ neighbor.url | relative_url }}" aria-label="Read document {{ neighbor.title | escape }}">
-        {% if neighbor_cover != '' %}
-          <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
-        {% else %}
-          <span class="db-neighbor-document-sheet" aria-hidden="true"><span>PDF</span><i></i><i></i><i></i></span>
-        {% endif %}
+        <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
       </a>
     {% endif %}
     <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
