@@ -3,7 +3,7 @@ title: Flowering Designs
 entry_uuid: fbfb9da3-a4b1-4f50-bfe9-92ccd0ea7cb5
 date: 2026-10-21
 category: Neighbors
-published: false
+published: true
 author: Deborah Henry
 summary: >-
   Deborah Henry teaches Spanish at Lake Region. Inspired by flowers and nature,
