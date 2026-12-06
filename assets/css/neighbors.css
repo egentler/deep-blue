@@ -23,6 +23,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  /* Allow excerpt type to scale with each square, not the whole viewport. */
+  container-type: inline-size;
   overflow: hidden;
   padding: clamp(19px, 2.4vw, 30px);
   background: #e7ede9;
@@ -75,7 +77,9 @@
 .db-neighbor-excerpt {
   margin: 0;
   color: #496963;
-  font: normal clamp(15px, 1.1vw, 19px)/1.42 'Instrument Serif', Georgia, serif;
+  /* Roughly 2x larger on wide cards; proportionally smaller on phones
+     and narrower grids so the excerpt stays inside the square. */
+  font: normal clamp(20px, 6.2cqw, 42px)/1.26 'Instrument Serif', Georgia, serif;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 9;
