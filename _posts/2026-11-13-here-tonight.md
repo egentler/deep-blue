@@ -7,9 +7,9 @@ audio_file: /assets/uploads/"Here Tonight" - Kyle Chadburn & the Earthbound Spir
 published: true
 author: Kyle Chadburn
 summary: >-
-  Kyle used to teach at Orleans Elementary school, and he now works in the
-  Curriculum Department at the OCSU Central Office. He is also a guitarist,
-  singer, and songwriter. 
+  Kyle is a Lake Region alum who taught English at Orleans Elementary school
+  before joining the Curriculum Department at OCSU's Central Office. He is also
+  a gifted guitarist, singer, and songwriter. 
 show_cover_in_series: true
 sample: false
 ---
