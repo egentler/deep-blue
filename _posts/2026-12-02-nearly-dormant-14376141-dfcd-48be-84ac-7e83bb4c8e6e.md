@@ -3,7 +3,7 @@ title: Nearly Dormant
 entry_uuid: 14376141-dfcd-48be-84ac-7e83bb4c8e6e
 date: 2026-12-02
 category: Writing
-published: false
+published: true
 author: Abigail Pion
 preview: |-
   It’s subtle, nearly dormant. 
