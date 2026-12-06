@@ -185,7 +185,7 @@ layout: default
   {% assign neighbor_entries = site.posts | where: 'category', 'Neighbors' | where_exp: 'piece', 'piece.published != false' %}
   {% if neighbor_entries.size > 0 %}
   <section class="curated-section" id="neighbors" aria-labelledby="neighbors-heading">
-    <div class="gallery-section-heading"><div><div class="eyebrow">04 / Our wider creative community</div><h2 id="neighbors-heading"><a href="{{ '/neighbors/' | relative_url }}">Neighbors<span class="accent-dot">.</span></a></h2></div></div>
+    <div class="gallery-section-heading"><div><div class="eyebrow">04 / Alumni, Staff, &amp; Community</div><h2 id="neighbors-heading"><a href="{{ '/neighbors/' | relative_url }}">Neighbors<span class="accent-dot">.</span></a></h2></div></div>
     <div class="db-neighbors-grid db-neighbors-grid--home">
       {% for post in neighbor_entries limit:3 %}
         {% include neighbors-card.html post=post %}
