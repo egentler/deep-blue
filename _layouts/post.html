@@ -215,7 +215,7 @@ body:has(.deepblue-comic-reader) > .footer { display: none; }
   {% if db_post_audio_file != '' %}
     <div class="db-post-audio" aria-label="Audio player for {{ page.title | escape }}">
       <span class="db-post-audio-label">Listen to the composition</span>
-      <audio controls preload="metadata" aria-label="{{ page.title | escape }}"><source src="{{ db_post_audio_file | relative_url }}">Your browser cannot play this audio. <a href="{{ db_post_audio_file | relative_url }}">Download the audio</a>.</audio>
+      <audio controls preload="metadata" aria-label="{{ page.title | escape }}"><source src="{{ db_post_audio_file | relative_url | escape }}">Your browser cannot play this audio. <a href="{{ db_post_audio_file | relative_url | escape }}">Download the audio</a>.</audio>
     </div>
   {% endif %}
   {% if db_post_audio_track_count > 0 %}
