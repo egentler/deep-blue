@@ -98,12 +98,13 @@ content:
         label: Byline (use approved name or anonymous credit)
         type: string
       - name: summary
-        label: Short description for the homepage
+        label: Short description for the content page
         type: text
+        description: Appears below the title on the opened content page. For regular Writing posts, it can also be used as a gallery preview when the separate Text preview field is empty. In Neighbors, descriptions are not shown on gallery cards.
       - name: preview
         label: Text preview (especially for writing)
         type: text
-        description: Optional few lines used on the homepage when no cover image is provided
+        description: Optional excerpt shown in writing gallery cards (and Neighbors text or PDF cards). Leave empty if you want only the title and author on the card.
       - name: pdf_file
         label: PDF document (special-format writing)
         type: file

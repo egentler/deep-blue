@@ -32,10 +32,27 @@
     {% else %}Writing{% endif %}
   </div>
   {% if neighbor_has_gallery %}
-    {% include gallery-tile.html post=neighbor group='neighbors' %}
-    {% assign neighbor_description = neighbor.summary | default: '' | strip %}
-    {% if neighbor_description != '' %}
-      <p class="db-neighbor-description">{{ neighbor.summary | strip_html | escape }}</p>
+    {% if neighbor_is_audio or neighbor_is_video %}
+      {% include gallery-tile.html post=neighbor group='neighbors' %}
+    {% else %}
+      {% comment %}
+        Neighbors artwork opens its own post first so readers see the
+        description; that post retains the full-size/series image viewer.
+      {% endcomment %}
+      {% assign neighbor_image_count = neighbor.series_images.size | default: 0 %}
+      {% if neighbor.show_cover_in_series != false %}
+        {% assign neighbor_image_count = neighbor_image_count | plus: 1 %}
+      {% endif %}
+      <figure class="gallery-tile{% if neighbor_image_count > 1 %} gallery-tile--series{% endif %}">
+        <a class="db-neighbor-art-link gallery-image-button{% if neighbor_image_count > 1 %} gallery-image-button--series{% endif %}" href="{{ neighbor.url | relative_url }}" aria-label="View {{ neighbor.title | escape }} and its description">
+          <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }}" loading="lazy"></span>
+        </a>
+        <figcaption class="gallery-caption">
+          <strong><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></strong>
+          <span>{{ neighbor.author | default: 'Community contributor' | escape }}{% if neighbor.medium %} · {{ neighbor.medium | escape }}{% endif %}</span>
+          {% if neighbor_image_count > 1 %}<span class="series-label">Series <span aria-hidden="true">·</span> {{ neighbor_image_count }} images</span>{% endif %}
+        </figcaption>
+      </figure>
     {% endif %}
   {% else %}
     {% if neighbor_is_document %}
@@ -49,7 +66,7 @@
     {% endif %}
     <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
     <p class="db-neighbor-text-author">{{ neighbor.author | default: 'Community contributor' | escape }}</p>
-    {% assign neighbor_preview = neighbor.preview | default: neighbor.summary | default: '' %}
+    {% assign neighbor_preview = neighbor.preview | default: '' %}
     {% if neighbor_preview != '' %}
       <p class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</p>
     {% endif %}

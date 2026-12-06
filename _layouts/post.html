@@ -195,7 +195,11 @@ body:has(.deepblue-comic-reader) > .footer { display: none; }
   <h1 class="article-title">{{ page.title | escape }}</h1>
   {% if page.summary %}<p class="article-summary">{{ page.summary | escape }}</p>{% endif %}
   <div class="article-info"><span>{{ page.author | default: 'Student contributor' | escape }}</span>{% if page.medium %}<span>{{ page.medium | escape }}</span>{% endif %}</div>
-  {% if page.category != 'Writing' and page.cover and page.cover != '' and db_post_has_video == false %}
+  {% if page.category == 'Neighbors' and page.cover and page.cover != '' and db_post_has_audio == false and db_post_has_video == false and db_post_has_pdf == false %}
+    <div class="db-neighbors-article-gallery" aria-label="Artwork: {{ page.title | escape }}">
+      {% include gallery-tile.html post=page group='neighbors-content' %}
+    </div>
+  {% elsif page.category != 'Writing' and page.cover and page.cover != '' and db_post_has_video == false %}
     <figure class="article-image"><img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}">{% if page.medium %}<figcaption>{{ page.medium | escape }}</figcaption>{% endif %}</figure>
   {% endif %}
   {% if db_post_video_file != '' %}
