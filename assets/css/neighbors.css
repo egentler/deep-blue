@@ -130,3 +130,19 @@
 .db-neighbors-article-gallery .gallery-caption { display: none; }
 .db-neighbors-article-gallery .gallery-image-button { width: fit-content; max-width: 100%; margin-inline: auto; }
 .db-neighbors-article-gallery .gallery-tile--series .gallery-image-button { margin-right: 9px; margin-bottom: 9px; }
+
+/* Series headings are also interactive: the same dark viewer opens when a
+   visitor clicks either the image or its title. */
+.db-neighbor-series-title {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.db-neighbor-series-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+.db-neighbor-series-title:focus-visible { outline: 2px solid #27646d; outline-offset: 4px; }

@@ -9,7 +9,10 @@
       <div class="series-eyebrow">A Deep Blue series · {{ series_display_count }} images</div>
       <h2>{{ piece.title | escape }}</h2>
       {% assign series_body = piece.content | strip_html | strip %}
-      {% if series_body != '' %}<div class="series-description">{{ piece.content }}</div>
+      {% if piece.category == 'Neighbors' and piece.summary and piece.summary != '' %}
+        <p class="series-description">{{ piece.summary | escape }}</p>
+        {% if series_body != '' %}<div class="series-description">{{ piece.content }}</div>{% endif %}
+      {% elsif series_body != '' %}<div class="series-description">{{ piece.content }}</div>
       {% elsif piece.summary and piece.summary != '' %}<p class="series-description">{{ piece.summary | escape }}</p>{% endif %}
     </div>
     {% if display_cover_in_series %}

@@ -36,23 +36,42 @@
       {% include gallery-tile.html post=neighbor group='neighbors' %}
     {% else %}
       {% comment %}
-        Neighbors artwork opens its own post first so readers see the
-        description; that post retains the full-size/series image viewer.
+        Multi-image Neighbors artwork opens the series viewer directly.
+        Single-image posts still open their content pages.
       {% endcomment %}
       {% assign neighbor_image_count = neighbor.series_images.size | default: 0 %}
       {% if neighbor.show_cover_in_series != false %}
         {% assign neighbor_image_count = neighbor_image_count | plus: 1 %}
       {% endif %}
       <figure class="gallery-tile{% if neighbor_image_count > 1 %} gallery-tile--series{% endif %}">
-        <a class="db-neighbor-art-link gallery-image-button{% if neighbor_image_count > 1 %} gallery-image-button--series{% endif %}" href="{{ neighbor.url | relative_url }}" aria-label="View {{ neighbor.title | escape }} and its description">
-          <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }}" loading="lazy"></span>
-        </a>
+        {% if neighbor_image_count > 1 %}
+          {% comment %}
+            Open the black, scrollable series viewer immediately from Neighbors.
+            The series template includes the post's short description above the art.
+          {% endcomment %}
+          <button type="button" class="db-neighbor-art-link gallery-image-button gallery-image-button--series"
+                  data-open-series data-series-id="series-{{ neighbor.id | slugify }}"
+                  aria-label="Open {{ neighbor.title | escape }}; {{ neighbor_image_count }} images">
+            <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }} — series cover" loading="lazy"></span>
+          </button>
+        {% else %}
+          <a class="db-neighbor-art-link gallery-image-button" href="{{ neighbor.url | relative_url }}" aria-label="View {{ neighbor.title | escape }} and its description">
+            <span class="gallery-image-stage"><img src="{{ neighbor_cover | relative_url }}" alt="{{ neighbor.title | escape }}" loading="lazy"></span>
+          </a>
+        {% endif %}
         <figcaption class="gallery-caption">
-          <strong><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></strong>
+          {% if neighbor_image_count > 1 %}
+            <strong><button type="button" class="db-neighbor-series-title" data-open-series data-series-id="series-{{ neighbor.id | slugify }}" aria-label="Open series {{ neighbor.title | escape }}">{{ neighbor.title | escape }}</button></strong>
+          {% else %}
+            <strong><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></strong>
+          {% endif %}
           <span>{{ neighbor.author | default: 'Community contributor' | escape }}{% if neighbor.medium %} · {{ neighbor.medium | escape }}{% endif %}</span>
           {% if neighbor_image_count > 1 %}<span class="series-label">Series <span aria-hidden="true">·</span> {{ neighbor_image_count }} images</span>{% endif %}
         </figcaption>
       </figure>
+      {% if neighbor_image_count > 1 %}
+        {% include series-template.html post=neighbor %}
+      {% endif %}
     {% endif %}
   {% else %}
     {% if neighbor_is_document and neighbor_cover != '' %}
