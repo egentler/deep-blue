@@ -1,8 +1,9 @@
 ---
 title: Homefield
+entry_uuid: c80f155c-c14e-4b72-bbcd-ae436e124f75
 date: 2026-10-21
 category: Neighbors
-published: false
+published: true
 author: Doug Safford
 preview: |-
   A warm breeze blows every day to comfort the soul
