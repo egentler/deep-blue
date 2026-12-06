@@ -8,7 +8,9 @@ author: Dawn Perry
 summary: >-
   Dawn, a para at Lake Region, created this hand-stitched blanket as a gift for
   a member of our community struggling with cancer. 
-cover: /assets/uploads/dawn-perrystaff.jpeg
-show_cover_in_series: true
+cover: /assets/uploads/perry-crop.jpg
+show_cover_in_series: false
+series_images:
+  - image: /assets/uploads/dawn-perrystaff.jpeg
 sample: false
 ---
