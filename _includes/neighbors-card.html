@@ -74,17 +74,23 @@
       {% endif %}
     {% endif %}
   {% else %}
-    {% if neighbor_is_document and neighbor_cover != '' %}
-      <a class="db-neighbor-document-mark" href="{{ neighbor.url | relative_url }}" aria-label="Read document {{ neighbor.title | escape }}">
-        <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
-      </a>
-    {% endif %}
+    {% comment %}
+      In Neighbors text/document cards, keep the preview above the title and
+      author, mirroring the reading order of art and audio captions.
+    {% endcomment %}
+    <div class="db-neighbor-preview">
+      {% if neighbor_is_document and neighbor_cover != '' %}
+        <a class="db-neighbor-document-mark" href="{{ neighbor.url | relative_url }}" aria-label="Read document {{ neighbor.title | escape }}">
+          <img src="{{ neighbor_cover | relative_url }}" alt="" loading="lazy">
+        </a>
+      {% endif %}
+      {% assign neighbor_preview = neighbor.preview | default: '' %}
+      {% if neighbor_preview != '' %}
+        <p class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</p>
+      {% endif %}
+    </div>
     <h3 class="db-neighbor-text-title"><a href="{{ neighbor.url | relative_url }}">{{ neighbor.title | escape }}</a></h3>
     <p class="db-neighbor-text-author">{{ neighbor.author | default: 'Community contributor' | escape }}</p>
-    {% assign neighbor_preview = neighbor.preview | default: '' %}
-    {% if neighbor_preview != '' %}
-      <p class="db-neighbor-excerpt">{{ neighbor_preview | escape | newline_to_br }}</p>
-    {% endif %}
     <a class="db-neighbor-read" href="{{ neighbor.url | relative_url }}">{% if neighbor_is_document %}Read document{% else %}Read contribution{% endif %} <span aria-hidden="true">→</span></a>
   {% endif %}
 </article>
