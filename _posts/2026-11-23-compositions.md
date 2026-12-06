@@ -10,7 +10,7 @@ audio_tracks:
     file: /assets/uploads/Summer Evening_Doncaster.mp3
   - title: Halsted Street Car—Carl Sandburg Songs
     file: /assets/uploads/Halsted Street Car_Doncaster.mp3
-published: false
+published: true
 author: Sara Doncaster
 summary: >-
   Dr. Sara Doncaster runs all aspects of the music program at Lake Region. She
