@@ -12,7 +12,7 @@ audio_tracks:
     file: /assets/uploads/Sloth.mp3
   - title: Zeal
     file: /assets/uploads/Zeal.mp3
-published: false
+published: true
 author: Evan Gentler
 summary: >-
   Evan Gentler teaches English at Lake Region, and he is also an alumni. These
