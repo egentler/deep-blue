@@ -5,7 +5,9 @@ date: 2026-11-07
 category: Neighbors
 published: true
 author: Xander Bradley
-summary: Xander is a talented illustrator an alum of Lake Region (class of 2025).
+summary: >-
+  Xander, a talented and creative illustrator, is a Lake Region alum from class
+  of 2025.
 cover: /assets/uploads/xandercrop.jpg
 show_cover_in_series: false
 series_images:
