@@ -196,8 +196,42 @@ body:has(.deepblue-comic-reader) > .footer { display: none; }
   {% if page.summary %}<p class="article-summary">{{ page.summary | escape }}</p>{% endif %}
   <div class="article-info"><span>{{ page.author | default: 'Student contributor' | escape }}</span>{% if page.medium %}<span>{{ page.medium | escape }}</span>{% endif %}</div>
   {% if page.category == 'Neighbors' and page.cover and page.cover != '' and db_post_has_audio == false and db_post_has_video == false and db_post_has_pdf == false %}
+    {% comment %}
+      On single-image Neighbors content pages, display the original artwork
+      immediately, rather than repeating the square gallery thumbnail.
+      Covers excluded from the series are thumbnails only; their one original
+      image lives in series_images. Multi-image series retain their viewer.
+    {% endcomment %}
+    {% assign db_neighbor_display_count = page.series_images.size | default: 0 %}
+    {% if page.show_cover_in_series != false %}
+      {% assign db_neighbor_display_count = db_neighbor_display_count | plus: 1 %}
+    {% endif %}
     <div class="db-neighbors-article-gallery" aria-label="Artwork: {{ page.title | escape }}">
-      {% include gallery-tile.html post=page group='neighbors-content' %}
+      {% if db_neighbor_display_count > 1 %}
+        {% include gallery-tile.html post=page group='neighbors-content' %}
+      {% else %}
+        {% assign db_neighbor_full_image = page.cover %}
+        {% assign db_neighbor_full_image_credit = page.author | default: 'Community contributor' %}
+        {% if page.show_cover_in_series == false and page.series_images.size == 1 %}
+          {% assign db_neighbor_original = page.series_images | first %}
+          {% if db_neighbor_original.image and db_neighbor_original.image != '' %}
+            {% assign db_neighbor_full_image = db_neighbor_original.image %}
+          {% endif %}
+          {% if db_neighbor_original.artist and db_neighbor_original.artist != '' %}
+            {% assign db_neighbor_full_image_credit = db_neighbor_original.artist %}
+          {% endif %}
+        {% endif %}
+        <figure class="gallery-tile">
+          <button type="button" class="gallery-image-button" data-open-image data-group="neighbors-content"
+                  data-src="{{ db_neighbor_full_image | relative_url | escape }}"
+                  data-title="{{ page.title | escape }}" data-credit="{{ db_neighbor_full_image_credit | escape }}"
+                  aria-label="View full-size image: {{ page.title | escape }}">
+            <span class="gallery-image-stage">
+              <img src="{{ db_neighbor_full_image | relative_url }}" alt="{{ page.title | escape }}" decoding="async">
+            </span>
+          </button>
+        </figure>
+      {% endif %}
     </div>
   {% elsif page.category != 'Writing' and page.cover and page.cover != '' and db_post_has_video == false %}
     <figure class="article-image"><img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}">{% if page.medium %}<figcaption>{{ page.medium | escape }}</figcaption>{% endif %}</figure>
