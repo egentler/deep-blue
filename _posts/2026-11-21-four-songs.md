@@ -15,7 +15,7 @@ audio_tracks:
 published: true
 author: Evan Gentler
 summary: >-
-  Evan Gentler teaches English at Lake Region, and he is also an alumni. These
+  Evan Gentler teaches English at Lake Region, and he is also an alum. These
   songs are taken from an album Evan wrote and recorded with a friend (Anthony
   Carbone) while living in Boston.
 show_cover_in_series: false
