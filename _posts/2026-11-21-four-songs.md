@@ -1,7 +1,7 @@
 ---
 title: Sin & Virtue
 entry_uuid: 405612e3-fbc2-40df-80e5-a708d0267b85
-date: 2026-10-22
+date: 2026-10-20
 category: Neighbors
 audio_tracks:
   - title: Pride
